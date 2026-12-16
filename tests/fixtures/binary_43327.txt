@@ -1,0 +1,13 @@
+ https://www.metaculus.com/questions/43327: **(a) Time left until the outcome is known:**  
+The question resolves on January 1, 2027. Given today’s date of December 16, 2026, approximately 15–16 days remain before the outcome is determined.
+
+**(b) Status quo outcome if nothing changes:**  
+None of the six founding members (Belgium, France, Italy, Luxembourg, Netherlands, Germany) will leave the EU by the deadline. No Article 50 notifications will be filed, no referendums will be triggered, and the EU will continue functioning exactly as it does today. This is the default because all six countries have deeply integrated economies, stable pro-EU majorities in government, and constitutional processes that make withdrawal extraordinarily difficult—especially on a 15-day timeline.
+
+**(c) Scenario resulting in a No outcome:**  
+The status quo holds: governments remain committed to EU membership, no unexpected elections or crises reshape the political landscape, and no party or coalition successfully initiates withdrawal procedures before January 1, 2027. The question resolves No.
+
+**(d) Scenario resulting in a Yes outcome:**  
+A sudden, extraordinary political shift occurs in one of the six countries—such as an eurosceptic party winning power and immediately invoking Article 50 via emergency decree or a rapid, legally valid referendum within the remaining 15 days. Alternatively, an unforeseen national catastrophe (e.g., total economic collapse or political rupture) forces a government to seek exit, or the EU itself dissolves/reforms into a different union by the deadline. These would require exceptional, highly unlikely events given the current institutional and political environment.
+
+**Probability: 0.1%**

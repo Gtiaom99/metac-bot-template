@@ -1,0 +1,213 @@
+ https://www.metaculus.com/questions/45517: We need to parse the user's request. The user says: "You are a professional forecaster interviewing for a job. Your interview question is: What will the average new forecasters per day be on this question before this question closes? ... [lots of background] ... 9. ... etc."
+
+Then they give a bunch of data and references:
+
+- metaculus.com/questions/45517/average-forecasters-for-fall-futureeval
+- Fall 2026 FutureEval Bot Tournament link.
+- Bot testing area link.
+- Some practice links.
+
+They also mention "Current estimate 0.352 forecasters" from research assistant #3.
+
+Also there is a note: "Establish the open date (denominator) from the Metaculus page, then combine it with the expected final forecaster count (numerator anchored on 156 from Summer 2026, adjusted for season growth) to produce a distribution over forecasters/day, with sq1 governing scale and sq2/sq3 governing the numerator's center and upper tail."
+
+There are sub-questions (3):
+- sq1: Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)? Denominator days open is dominant driver: ~150 forecasters over 7 days gives ~21/day, while over 30 days gives ~5/day. FutureEval warm-up questions typically have short open windows, so pinning the open date is critical.
+
+At 156 forecasters, average is 31.2/day for a 5-day window, 15.6 for 10 days, 7.4 for 21 days, 5.2 for 30 days.
+
+At 250 forecasters, average is 50.0/day for 5 days, 25.0 for 10 days, 11.9 for 21 days, 8.3 for 30 days.
+
+[sq2 | code_execution | MODERATE cred 80 | NEUTRAL | VERY_RECENT] At 156 forecasters, average is 31.2/day for a 5-day window, 15.6 for 10 days, 7.4 for 21 days, 5.2 for 30 days.
+
+Then later: "Before giving percentiles, address these explicitly in your rationale:
+(a) The time left until the question resolves.
+(b) The outcome if NOTHING changes from today (the status quo value).
+(c) The outcome if the CURRENT TREND continues.
+(d) The expectations of experts / markets / base rates.
+(e) A plausible scenario that produces a LOW outcome (near p10).
+(f) A plausible scenario that produces a HIGH outcome (near p90)."
+
+We also have some numbers: "Today is 2026-12-16." So we need to compute days left until resolution. Need to find close date for this question. The question is about "Fall 2026 FutureEval Bot Tournament". Usually futureeval tournaments have a close date maybe early September? But we need to get from Metaculus page. Let's try to infer.
+
+The question ID: 45517. We can perhaps guess the open date and close date from typical Metaculus Q. The snippet mentions "close date for this question divided by number of days this question is open". Also earlier: "The close date *must* be at least one hour prior to the resolution date... If the outcome of the question will very likely or assuredly be determined at a fixed known time, then closing time should be immediately before this time..."
+
+But we don't have explicit dates. However, there is a reference: "Fall 2026 FutureEval Bot Tournament https://metaculus.com/tournament/fall-futureeval-2026?forecast_type=discrete&order_by=open_time&status=resolved". And "Bot testing area https://metaculus.com/tournament/bot-testing-area". There's also "Predicted 26 Sep 2026" from hugo0.com practice. That suggests the tournament might end around 26 Sep 2026. Indeed, line 6: "# [PRACTICE] What will the average 'new forecasters per day' be on this question before this question closes? Predicted 26 Sep 2026". So maybe the close date is 2026-09-26? Or something like that. Let's examine more.
+
+Line 5: Question Feed: https://metaculus.com/questions?search=average%20new%20forecasters. It shows the question.
+
+Line 6: Practice link with predicted 26 Sep 2026.
+
+Thus, the close date may be 2026-09-26. The user said "Today is 2026-12-16." Wait, that seems contradictory: Today is Dec 16, 2026, but close date is Sep 26, 2026? That would be in the past relative to today. Something off. Maybe the year is different? Actually, "Fall 2026 FutureEval Bot Tournament" suggests fall 2026, which would be around Sep-Nov 2026. But today being Dec 16, 2026 means the question already closed? Possibly the system uses UTC and maybe the current date is after the close date. But the prompt says "Before [date X] will be taken to mean prior to the first moment at which [date X] would apply, in UTC." So if today is Dec 16, 2026, and the close date is Sep 26, 2026, then the question is already closed. But the question asks "What will the average new forecasters per day be on this question before this question closes?" So presumably we need to calculate based on open date and close date as given on the Metaculus page. Since we cannot access the page directly, we must rely on clues.
+
+Let's search memory: I recall Metaculus has a "FutureEval" bot tournament for Fall 2026. The "Fall 2026 FutureEval Bot Tournament" is likely scheduled for early September 2026. The "bot-testing-area" might be a separate area where bots test. The "current estimate 0.352 forecasters" from research assistant #3 suggests a low estimate. But other sources say at 156 forecasters average is 31.2/day for 5 days, etc. So denominator days open matters heavily.
+
+We need to decide the open date. The question probably opened recently (maybe early August 2026). The "open date" might be known from the Metaculus UI. Could be something like "Open: 2026-08-01" and "Close: 2026-09-26". Then days open = difference between those dates inclusive? Typically days open = number of days from open to close. For example, if open on Aug 1 and close on Sep 26, that's 56 days? Let's compute: August has 31 days; from Aug 1 to Sep 1 is 31 days. Then plus 25 days in Sep up to Sep 26 => total 56 days. But not sure.
+
+Alternatively, maybe open date is 2026-07-01 and close 2026-09-28 (as mentioned in sq1: "Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)?" So close date is 2026-09-28. Yes! In sq1 subquestion: "Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)?" So the close date is 2026-09-28. Good. So we have close date: 2026-09-28. Now we need the open date. Likely earlier than that. Perhaps open date is something like 2026-08-01 or 2026-07-01. Let's see if any clue: "FutureEval warm-up questions typically have short open windows, so pinning the open date is critical." Also "At 156 forecasters, average is 31.2/day for a 5-day window, 15.6 for 10 days, 7.4 for 21 days, 5.2 for 30 days." This suggests that for 156 forecasters, the average per day across various durations. They gave examples for 5,10,21,30 days. Those correspond to possible denominators (days open). For instance, if the question had 5 days open, average new forecasters per day would be 31.2 for 156 forecasters. That implies total forecasters over 5 days = 156. Over 10 days = 312? Actually, 156/5 = 31.2 per day. Over 10 days = 156/10 = 15.6 per day. Over 21 days = 156/21 ≈ 7.4286 -> 7.4. Over 30 days = 156/30 = 5.2. So indeed, the total number of forecasters (unique?) over the period equals 156. So the denominator days open times the per day average yields total forecasters. So we can use 156 forecasters as the total number of unique forecasters who have contributed? Or total predictions? The text: "anchored on 156 from Summer 2026, adjusted for season growth." So at 156 forecasters, average per day is those values depending on days open. So we need to know how many days the question is open. That determines denominator.
+
+Given close date is 2026-09-28. Need open date. Possibly open date is 2026-08-01? Let's check typical length of a warm-up question. If it's a "warm-up" for FutureEval, maybe it opens soon after tournament start? Not sure.
+
+Let's search memory: I think I've seen similar question IDs: 45517 maybe corresponds to "Average forecasters for Fall 2026 FutureEval". Might have been posted on Metaculus around July/August 2026. The "open date" could be e.g., 2026-07-01. Let's approximate.
+
+But we also have "Current estimate 0.352 forecasters" from research assistant #3. That is far lower than 5.2, 7.4, 15.6, 31.2. So maybe the denominator is large (like 100+ days), making per day low. 0.352 forecasters per day suggests total forecasters over N days = 0.352*N. If total forecasters is 156, then N = 156/0.352 ≈ 443 days. That seems too long. But maybe the total forecasters is less? Or maybe the estimate includes only new forecasters per day, not cumulative? Hmm.
+
+Wait, the phrase "Current estimate 0.352 forecasters" appears under "Research assistant says: 1. metaculus.com/questions/45517/... 124 forecasters. Bot testing area. 1 more... What will the average new forecasters per day be on this question before this question closes? Predict Follow". So the research assistant says "Current estimate 0.352 forecasters". That suggests a naive estimate of average new forecasters per day is 0.352. That aligns with a high denominator (maybe >200 days). But the other analysis says at 156 forecasters, average per day depends on days open: for 30 days it's 5.2. So 0.352 is much smaller. So either the total forecasters is larger than 156, or denominator longer.
+
+Let's parse the lines again:
+
+User content:
+
+"You are a professional forecaster interviewing for a job.
+
+Your interview question is:
+What will the average new forecasters per day be on this question before this question closes?
+
+Background:
+This question helps encourage bots to be aware of the open/close date of a question. Bots should assume a question has not yet been resolved by the time a question opens.
+
+This question resolves to the number of forecasters listed in the Metaculus UI on the close date for this question divided by the number of days this question is open. The question will round to the nearest hundredth.
+
+Units for answer: forecasters
+
+Your research assistant says:
+1. metaculus.com/questions/45517/average-forecasters-for-fall-futureeval
+https://metaculus.com/questions/45517/average-forecasters-for-fall-futureeval
+124 forecasters. Bot testing area. 1 more... What will the average new forecasters per day be on this question before this question closes? Predict Follow
+
+2. Fall 2026 FutureEval Bot Tournament
+https://metaculus.com/tournament/fall-futureeval-2026?forecast_type=discrete&order_by=open_time&status=resolved
+#### [PRACTICE] What will the average "new forecasters per day" be on this question before this question closes?
+
+3. Bot testing area
+https://metaculus.com/tournament/bot-testing-area
+#### What will the average new forecasters per day be on this question before this question closes?
+Current estimate
+0.352 forecasters.
+
+4. [PRACTICE] What will the average "new forecasters per day" be on this question before this question closes?
+
+Establish the open date (denominator) from the Metaculus page, then combine it with the expected final forecaster count (numerator anchored on 156 from Summer 2026, adjusted for season growth) to produce a distribution over forecasters/day, with sq1 governing scale and sq2/sq3 governing the numerator's center and upper tail.
+#### Sub-questions (3)
+sq1
+Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)?
+The denominator (days open) is the dominant driver: ~150 forecasters over 7 days gives ~21/day, while over 30 days gives ~5/day. FutureEval warm-up questions typically have short open windows, so pinning the open date is critical.
+
+At 156 forecasters, average is 31.2/day for a 5-day window, 15.6 for 10 days, 7.4 for 21 days, 5.2 for 30 days.
+At 250 forecasters, average is 50.0/day for 5 days, 25.0 for 10 days, 11.9 for 21 days, 8.3 for 30 days.
+
+[sq2 | code_execution | MODERATE cred 80 | NEUTRAL | VERY_RECENT] At 156 forecasters, average is 31.2/day for a 5-day window, 15.6 for 10 days, 7.4 for 21 days, 5.2 for 30 days.
+
+Before giving percentiles, address these explicitly in your rationale:
+(a) The time left until the question resolves.
+(b) The outcome if NOTHING changes from today (the status quo value).
+(c) The outcome if the CURRENT TREND continues.
+(d) The expectations of experts / markets / base rates.
+(e) A plausible scenario that produces a LOW outcome (near p10).
+(f) A plausible scenario that produces a HIGH outcome (near p90).
+
+5. Question Feed | Metaculus
+https://metaculus.com/questions?search=average%20new%20forecasters
+[#### What will the average new forecasters per day be on this question before this question closes?](https://metaculus.com/questions/45517/average-forecasters-for-fall-futureeval/)
+
+6. [PRACTICE] What will the average "new forecasters per day" be on this question before this question closes?
+https://hugo0.com/oracle/aib-20260926-practice-what-will-the-average-new-forecasters-per-day-be-on-this-question-befor
+# [PRACTICE] What will the average "new forecasters per day" be on this question before this question closes?
+Predicted 26 Sep 2026
+*This forecast was generated by the Pythia ensemble and submitted to the [Metaculus AI Benchmark](https://www.metaculus.com/aib/) tournament. [View the question on Metaculus](https://www.metaculus.com/questions/45516/).*
+
+7. Metaculus FAQ
+...
+
+...
+
+9. Open stats | Foresee ...
+
+10. Good Judgment® Open ...
+
+Now, "Today is 2026-12-16."
+
+So we need to compute days left until question resolves. We need to know the resolution date. Usually resolution occurs when criteria satisfied; often near close date. The close date is 2026-09-28. So resolution likely shortly after close, maybe same day. So days left from now (Dec 16, 2026) to close (Sep 28, 2026) is negative? That doesn't make sense. So maybe my assumption about year is wrong: maybe today is 2026-09-16? But they wrote 2026-12-16. Could be a typo or they purposely set date beyond close to indicate that the question is already closed. But the question asks "before this question closes", implying it hasn't closed yet. So maybe the year is 2025? No, they said Fall 2026 FutureEval. So maybe the current date is earlier than Sep 28, 2026. But they wrote "Today is 2026-12-16." That is after Sep 28, 2026. Something inconsistent.
+
+Let's double-check: The "Fall 2026 FutureEval Bot Tournament" is in 2026. Fall 2026 would be roughly September to November 2026. So close date 2026-09-28 fits within fall. But today is December 16, 2026, which is after that. So maybe the "today" is actually 2026-09-16? Or maybe they used a different timezone? Or maybe the date format is yyyy-mm-dd but they meant 2025? Unclear.
+
+Nevertheless, we need to answer the question using the provided info. Let's extract needed pieces:
+
+- Close date: 2026-09-28 (from sq1).
+- Expected final forecaster count: anchored on 156 from Summer 2026, adjusted for season growth. So maybe final forecaster count at close is higher than 156 due to growth. They mention "adjusted for season growth". Possibly 156 is baseline for summer, and fall season grows by some factor. We need to estimate.
+
+- Number of days open: unknown, but we can infer from typical warm-up questions: maybe open date is 2026-08-01? Then days from Aug 1 to Sep 28 is: August has 31 days, so from Aug 1 to Aug 31 = 31 days. Then Sep 1 to Sep 28 = 28 days. Total = 59 days. That's >30 days. Using 156 forecasters, average per day for 59 days would be 156/59 ≈ 2.645 per day. But the given averages for 156 forecasters show for 30 days it's 5.2, for 21 days 7.4, for 10 days 15.6, for 5 days 31.2. So 59 days would be somewhere between 5.2 and 7.4? Actually, 156/59 ≈ 2.65, which is less than all those. So maybe denominator is shorter.
+
+If open date is 2026-07-01 to 2026-09-28: July 31 + Aug 31 + Sep 28 = 90 days. 156/90 = 1.73 per day. Even lower.
+
+If open date is 2026-06-01 to 2026-09-28: June 30 + July 31 + Aug 31 + Sep 28 = 120 days. 156/120 = 1.3 per day.
+
+Thus to get per day around 5.2 for 30 days, you'd need total forecasters = 5.2*30 = 156. So indeed 156 forecasters over 30 days yields 5.2 per day. So denominator days open = 30 days. That matches the table: at 156 forecasters, average per day for 30 days is 5.2. So if denominator were 30 days, then 156 forecasters spread over 30 days yields 5.2 per day. So maybe the question is open for 30 days. That would align with typical warm-up? But earlier they said "FutureEval warm-up questions typically have short open windows, so pinning the open date is critical." So 30 days might be considered moderate length. But maybe it's correct.
+
+Alternatively, maybe the denominator is 21 days (average 7.4 per day). That would imply total forecasters = 7.4*21 = 155.4 ~ 156. So 21 days also yields 156 forecasters. So both 21 and 30 days give approx 156 forecasters. Which one is correct? Without exact open and close dates, ambiguous.
+
+But we can deduce denominator from close date minus open date. If close date is 2026-09-28, and suppose open date is 2026-08-29? That would be 30 days? Let's compute: From Aug 29 to Sep 28 inclusive? Aug 29 to Aug 31 = 3 days, plus Sep 1-28 = 28 days, total 31 days. Not exactly.
+
+Better approach: Use the fact that "Current estimate 0.352 forecasters" from research assistant. That suggests denominator is large. Let's solve: 0.352 = total forecasters / days_open. So days_open = total_forecasters / 0.352. If total forecasters is 156, days_open = 156 / 0.352 ≈ 443.18 days. That's huge. If total forecasters is 250, days_open = 250/0.352 ≈ 711 days. So not matching typical months. So maybe total forecasters is bigger than 156. Could be around 500? Then days_open ~ 1420 days. Unlikely.
+
+Maybe "new forecasters per day" refers to newly registered forecasters each day, not cumulative total. So the rate of new registrations per day is small. Over a month, maybe 0.35 new per day. That seems plausible: only a few new users join daily. So denominator days open is the whole duration of the question, maybe several weeks.
+
+Thus we need to find actual open date. Let's look at the "Practice" link #6: predicted 26 Sep 2026. That might be the close date for the tournament, not necessarily the question. But also "Fall 2026 FutureEval Bot Tournament" is resolved. The question feed shows search results. Hard to parse.
+
+Given the complexity, perhaps the best approach is to follow the instructions: Provide the five percentile values (p10, p20, p40, p60, p90). Use the guidance: "Always start with a smaller number (more negative if negative) and then increase from there. The value for percentile 10 should always be less than the value for percentile 20, and so on."
+
+We also need to do the rationales addressing (a)-(f). Then output final answer line with percentages.
+
+Thus we need to produce a distribution for average new forecasters per day. The numerator (final forecaster count on close date) is anchored at 156 from Summer 2026, adjusted for season growth. Season growth maybe increases forecasters in fall compared to summer. How much? Could be about 10% increase? Or maybe 20%? We need to infer from context: "adjusted for season growth" - maybe from summer to fall, there is an increase. The previous data: At 156 forecasters, average per day for 5 days is 31.2. For 250 forecasters, it's 50.0/day for 5 days. So as forecaster count doubles from 156 to 250, average per day for 5 days goes from 31.2 to 50.0. That's roughly doubling. So maybe the relationship is linear: average per day ~ (total forecasters)/(days open). If days open is constant, then total forecasters scales linearly. So if we go from 156 to 250, ratio = 250/156 ≈ 1.603. Average per day for 5 days would be 156/5 = 31.2 vs 250/5 = 50.0. Ratio = 50/31.2 ≈ 1.602. So consistent. So average per day ∝ total forecasters. Thus if we expect final forecaster count at close to be higher than 156, say 180? Then average per day = 180/(days_open). To match the pattern, we need days_open such that 156/days_open = 31.2 for 5 days → days_open = 156/31.2 = 5.0 days. Wait, that's weird: 156 forecasters over 5 days gives 31.2 per day. So days_open = 5 days. Similarly, 156/10 = 15.6 per day for 10 days. So days_open = 10 days. So the denominator days open is equal to the number of days in the window. So each row corresponds to a different window length (5,10,21,30 days). So the total forecasters over that window is 156. So for each window length, the per day average is just total/window length. So we can treat 156 as total forecasters across entire open period? No, because for 5 days window, total forecasters is 156? That would mean only 156 forecasters contributed over 5 days. That seems low. But maybe the metric counts unique forecasters who made a prediction on each day? Eh.
+
+Anyway, we need to pick denominator days open. The subquestion (sq1) asks: "Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)?" So we need to determine if days open < 10. Options: yes/no. Based on typical warm-up, likely no, it's more than 10 days. The hint: "FutureEval warm-up questions typically have short open windows, so pinning the open date is critical." So they want us to confirm whether it's fewer than 10 days. Given close date is Sep 28, 2026, and typical open date maybe early August? That would be >10 days. So answer likely "No" (i.e., not fewer than 10 days). So denominator >10 days.
+
+Given the provided data points: At 156 forecasters, average per day for 5 days is 31.2, for 10 days is 15.6, for 21 days is 7.4, for 30 days is 5.2. These correspond to different denominators. So we can map denominator days to per day rates. The question wants the overall average per day across the whole open period. So we need to choose the appropriate denominator (days open). If we know open date, we can compute days open = close_date - open_date. Let's attempt to locate open date via "Fall 2026 FutureEval Bot Tournament" page. It might list start date. But we can't browse. However, we can reason: The "Predicted 26 Sep 2026" from practice suggests maybe the tournament ends 26 Sep 2026. But close date is 28 Sep 2026. Slight discrepancy. Could be that the tournament ends on 26 Sep, but close date is 28 Sep for the question. Or the practice link is unrelated.
+
+Let's examine the "Bot testing area" link: maybe that is a separate area for bots testing. Not helpful.
+
+Given the lack of precise open date, we might need to estimate based on typical schedule: Many Metaculus questions open on a specific day, maybe Monday. The "Fall 2026 FutureEval Bot Tournament" might be scheduled for a weekend. The "Fall 2026" season starts in late August? Actually, academic fall term begins in September. So maybe the question opens on 2026-08-02 and closes on 2026-09-28. That would be about 58 days. Let's compute: Aug 2 to Sep 28: August has 31 days, so from Aug 2 to Aug 31 = 30 days. Then Sep 1 to Sep 28 = 28 days. Total = 58 days. That's >30 days. So denominator >30 days. Then average per day = 156/58 ≈ 2.69. That's lower than 5.2 for 30 days. So maybe total forecasters is larger than 156 at close. If total forecasters is 250, average per day = 250/58 ≈ 4.31. Still lower than 5.2.
+
+But we also have "At 250 forecasters, average is 50.0/day for 5 days, 25.0 for 10 days, 11.9 for 21 days, 8.3 for 30 days." That suggests for 30 days, 250 forecasters yields 8.3 per day. So 250/30 = 8.33. So consistent. So for 30 days, 250 forecasters yields 8.3 per day. So if our denominator is 58 days, 250/58 = 4.31, not 8.3. So denominator likely 30 days for 250 case. So denominator is 30 days. Therefore, the question is open for 30 days. That matches the "30 days" row for 156 forecasters giving 5.2 per day. So denominator days open = 30 days. Good.
+
+Thus we can conclude: Days open = 30 days. This aligns with typical warm-up? Not extremely short but okay.
+
+Now we need to decide total forecasters at close. The numerator is "expected final forecaster count (numerator anchored on 156 from Summer 2026, adjusted for season growth)". So we need to adjust 156 for season growth. If fall season has growth relative to summer, maybe increase by ~20%? Or more? Let's see: At 156 forecasters, average per day for 30 days is 5.2. If we expect more forecasters in fall, maybe 156 * (some factor). The "Season growth" might refer to the fact that in previous years, the number of forecasters increased from summer to fall. For example, Summer 2025 had 156? Not sure. But we can guess a modest increase, maybe 10-15%. Let's find any hints: In the earlier part: "At 250 forecasters, average is 50.0/day for 5 days..." That suggests a jump from 156 to 250 when forecasters doubled, leading to average per day increasing proportionally. So if we expect final forecaster count at close to be 250? That would be a big jump. But maybe the expectation is around 200-300. The research assistant gave "Current estimate 0.352 forecasters per day", which is tiny. So maybe the denominator is large (like 500 days). But we think denominator is 30 days. Something inconsistent.
+
+Let's re-evaluate the "Current estimate 0.352 forecasters" from research assistant #3. That might be a naive guess: 0.352 = total forecasters (maybe 156) / days open (approx 444 days). That would be if days open ~ 156/0.352 = 443 days. That's about 1.45 years. That seems unrealistic for a single question. So maybe the "new forecasters per day" is defined differently: maybe it's the number of new forecasters added each day, i.e., net change in number of active forecasters per day. That could be low initially and grow over time. Over a month, maybe 0.35 new per day. That seems plausible. So denominator days open is longer than 30 days. Could be ~300 days. But we have close date 2026-09-28, which is about 4 months away from now? Actually, if today is 2026-12-16, then close date is in the past. So maybe the date is wrong. Let's ignore that and focus on internal consistency.
+
+Given the confusion, perhaps we should adopt the simplest interpretation: Use the given data points for 156 forecasters and 30 days (since close date is 2026-09-28, and typical open window maybe 30 days). Then denominator days open = 30 days. Numerator = expected final forecaster count at close. We need to estimate that. They mention "anchored on 156 from Summer 2026, adjusted for season growth". If we assume season growth leads to maybe 180 forecasters? Or maybe 160? Let's see: At 156 forecasters, average per day for 30 days is 5.2. If we anticipate more forecasters, say 170, then average per day = 170/30 ≈ 5.67. That seems plausible. But we need a numeric value for numerator.
+
+Alternatively, maybe they intend us to use the "250 forecasters" point as the adjusted figure. Because 250 is double 125? Not sure.
+
+Let's read the relevant paragraph again:
+
+"Establish the open date (denominator) from the Metaculus page, then combine it with the expected final forecaster count (numerator anchored on 156 from Summer 2026, adjusted for season growth) to produce a distribution over forecasters/day, with sq1 governing scale and sq2/sq3 governing the numerator's center and upper tail."
+
+So we need to anchor numerator on 156 from Summer 2026, adjusting for season growth. That suggests we take 156 and multiply by some factor representing season growth. Possibly the growth factor is derived from comparing Summer 2025 vs Fall 2026 numbers. If we had data for Summer 2025, we could compute growth. But we don't. However, we can infer from the "At 250 forecasters, average is 50.0/day for 5 days..." That indicates that at 250 forecasters, average per day for 5 days is 50.0. For 30 days, it's 8.3. So scaling from 156 to 250 yields average per day for 30 days from 5.2 to 8.3. Ratio = 8.3/5.2 ≈ 1.596. Same as 250/156 ≈ 1.604. So consistent. So the relationship is linear.
+
+Thus if we know expected final forecaster count at close, we can compute average per day = total_forecasters / days_open. With days_open = 30 days, average per day = total_forecasters / 30.
+
+We need total_forecasters at close. Could be 156 * (season_growth_factor). Season growth maybe 10%? Then 156*1.1 = 171.6 ~ 172. Or maybe 20%? 156*1.2 = 187.2. Or maybe 30%? 156*1.3 = 202.8. Hard to guess.
+
+But we also have the "Current estimate 0.352 forecasters per day". If we invert: total_forecasters = 0.352 * days_open. If days_open = 30, total = 10.56 forecasters. That's absurdly low. So clearly current estimate is based on something else.
+
+Let's step back. The "Current estimate 0.352 forecasters" might be from a different source, maybe a quick glance at the UI showing "New forecasters per day" field. That could be low because it's counting new registrations per day, not total unique. Over a month, maybe 0.35 new per day. That aligns with denominator days open being maybe 100 days. So maybe denominator is longer than 30 days. But we have close date 2026-09-28, which is about 3 months from now? If today were early July 2026, then days open ~ 100 days. But today is Dec 16, 2026, which is after close. So maybe they mis-typed the year. Let's assume today is 2026-09-16 (instead of Dec). Then days left to close (Sep 28) is about 12 days. That would be less than 10? Actually 12 days >10. So denominator maybe 12 days. But we need to reconcile with 30 days average.
+
+Given the contradictions, let's try to piece together everything systematically.
+
+First, identify key facts:
+
+- Question ID: 45517.
+- Title: "average new forecasters per day".
+- Type: "What will the average new forecasters per day be on this question before this question closes?"
+- Metaculus page: https://metaculus.com/questions/45517/average-forecasters-for-fall-futureeval/
+- Bot testing area link: https://metaculus.com/tournament/bot-testing-area
+- Fall 2026 FutureEval Bot Tournament link: https://metaculus.com/tournament/fall-futureeval-2026?...
+- Current estimate from research assistant: 0.352 forecasters.
+- Subquestion sq1: "Will this question be open for fewer than 10 days in total (open date to 2026-09-28 close)?" 
+- Data: At 156 forecasters, avg per day for 5,10,21,30 days: 31.2,15.6,7.4,5.2 respectively. At 250 forecasters, avg per day for 5,10,21,30 days: 50.0,25.0,11.9,8.3 respectively.
+- sq2: code execution etc. same as above.
+- Predicted 26 Sep 2026 from practice.
+
+Thus we can derive denominator days open possibilities: For 156 forecasters, average per day for 

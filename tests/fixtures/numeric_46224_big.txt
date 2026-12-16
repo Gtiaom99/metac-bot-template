@@ -1,0 +1,18 @@
+ https://www.metaculus.com/questions/46224: (a) The fiscal year 2028 ends on September 30 2028, so there are roughly 9 months remaining from today (December 16 2026) until the outcome is known.  
+
+(b) **If nothing changed**, the most recent CBO 10‑year projection shows net outlays of **$8.151 trillion** for FY 2028, i.e., **8,151,000 million** dollars.  
+
+(c) **If the current trend continued**, the gradual annual increase of about $350 billion would push FY 2028 outlays to roughly **$8.3 trillion** (≈ 8,300,000 million).  
+
+(d) **Expectations of experts and markets** are centered on the CBO baseline, so most analysts anticipate net outlays near the **$8.1–8.3 trillion** range.  
+
+(e) An **unexpected low‑outcome scenario** would involve aggressive spending cuts (e.g., successful DOGE savings, major entitlement reforms, lower interest rates), potentially reducing FY 2028 outlays to about **$5.5 trillion** (5,500,000 million).  
+
+(f) A **high‑outcome scenario** could arise from large new spending programs, higher interest costs, or inflation‑driven entitlement growth, possibly raising FY 2028 net outlays to **$9.6 trillion** (9,600,000 million).  
+
+Percentile 10: 5500000  
+Percentile 20: 6200000  
+Percentile 40: 7000000  
+Percentile 60: 8000000  
+Percentile 80: 8800000  
+Percentile 90: 9600000

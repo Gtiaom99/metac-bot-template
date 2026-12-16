@@ -1,0 +1,18 @@
+ https://www.metaculus.com/questions/43323: (a) As of December 16, 2026, there are 15 days remaining until December 31, 2026. The question resolves based on Silver Bulletin data for December 31, 2026, or the latest available day in December if Dec 31 data is not published.  
+
+(b) If nothing changed and the current polling average remains at the most recent level (PollCheck, December 16, 2026: net approval −22.6%), the net approval would stay at approximately −22.6%.  
+
+(c) If the current trend continued: From December 3 (−25.0) to December 16 (−22.6), net approval improved by 2.4 points over 13 days. Extrapolating linearly to December 31 (~15 additional days) suggests a further improvement of ~2.8 points, yielding approximately −19.8%. However, polling averages are volatile and mean-reverting, so a more conservative continuation might yield around −21.5%.  
+
+(d) Expectations of experts and markets: Prediction markets and polling aggregates cluster around −23 to −24. The Eye2.ai market gives the highest probability (33.7%) to the range −25.6 to −23.6. Metaculus and ACX markets predict an expected value near −23. The Silver Bulletin as of December 3 recorded net approval at −25. Overall, the consensus expects net approval to remain in the low −20s, likely between −25 and −21 by month-end.  
+
+(e) Unexpected scenario for a low outcome (more negative): A major late-December shock—a significant policy failure, unexpected economic downturn, or damaging scandal—causes approval to plummet. If approval drops to 32% or lower, with disapproval rising accordingly, net approval could fall below −30, potentially to −33 or beyond.  
+
+(f) Unexpected scenario for a high outcome (less negative): A positive surprise—a successful major legislative or executive action, strong economic data, or a unifying event boosts approval. If approval rebounds to 42% or higher, net approval could rise to approximately −18 or higher (e.g., −15 to −18).  
+
+Percentile 10: -30.0 (lowest number value)  
+Percentile 20: -27.0  
+Percentile 40: -24.0  
+Percentile 60: -21.0  
+Percentile 80: -18.0  
+Percentile 90: -15.0 (highest number value)

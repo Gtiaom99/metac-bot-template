@@ -41,8 +41,17 @@ from forecasting_tools import (
     structure_output,
 )
 from integrations.keenable_searcher import KeenableSearcher
+from forecasting_tools import PredictedOption
+import answer_parsing as ap
 
 dotenv.load_dotenv()
+
+NUMERIC_ANSWER_FORMAT = "\n".join(f"Percentile {p}: XX" for p in ap.PERCENTILES) + (
+    "\n(plain numbers in the question's units, no scientific notation, strictly increasing)"
+)
+DATE_ANSWER_FORMAT = "\n".join(f"Percentile {p}: YYYY-MM-DD" for p in ap.PERCENTILES) + (
+    "\n(dates in chronological order)"
+)
 logger = logging.getLogger(__name__)
 
 
@@ -125,7 +134,7 @@ class FallTemplateBot2026(ForecastBot):
         1  # Set this to whatever works for your search-provider/ai-model rate limits
     )
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
-    _structure_output_validation_samples = 2
+    _structure_output_validation_samples = 1  # free models round differently between samples
 
     ##################################### RESEARCH #####################################
 
@@ -191,6 +200,31 @@ class FallTemplateBot2026(ForecastBot):
         )
         return prompt
 
+    ##################################### ANSWER EXTRACTION #####################################
+
+    async def _reason_and_parse(self, question, prompt: str, local_parser, answer_format: str):
+        """Ask the forecaster; parse its final-answer lines locally.
+
+        If the answer lines are missing (free models often ramble until cut off),
+        ask once more for ONLY the final answer. Returns (reasoning, parsed or None);
+        None means the caller falls back to the LLM parser.
+        """
+        llm = self.get_llm("default", "llm")
+        reasoning = await llm.invoke(prompt)
+        logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        parsed = local_parser(reasoning)
+        if parsed is not None:
+            logger.info(f"Local parser read the final answer for {question.page_url}")
+            return reasoning, parsed
+        logger.warning(f"No clean final answer for {question.page_url}; asking for the final answer only")
+        answer = await llm.invoke(ap.follow_up_prompt(prompt, reasoning, answer_format))
+        logger.info(f"Final-answer follow-up for URL {question.page_url}: {answer}")
+        reasoning = f"{reasoning}\n\nFinal answer:\n{answer}"
+        parsed = local_parser(answer)
+        if parsed is not None:
+            logger.info(f"Local parser read the follow-up answer for {question.page_url}")
+        return reasoning, parsed
+
     ##################################### BINARY QUESTIONS #####################################
 
     async def _run_forecast_on_binary(
@@ -238,8 +272,13 @@ class FallTemplateBot2026(ForecastBot):
         question: BinaryQuestion,
         prompt: str,
     ) -> ReasonedPrediction[float]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
-        logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        reasoning, local = await self._reason_and_parse(
+            question, prompt, ap.parse_binary, '"Probability: ZZ%", 0-100'
+        )
+        if local is not None:
+            decimal_pred = max(0.01, min(0.99, local))
+            logger.info(f"Forecasted URL {question.page_url} with prediction: {decimal_pred}.")
+            return ReasonedPrediction(prediction_value=decimal_pred, reasoning=reasoning)
         parsing_instructions = clean_indents(
             f"""
             The text given to you is trying to give a probability forecast for a binary question.
@@ -320,8 +359,21 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
-        logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        mc_format = "\n".join(f"{o}: XX%" for o in question.options)
+        reasoning, local = await self._reason_and_parse(
+            question,
+            prompt,
+            lambda text: ap.parse_multiple_choice(text, list(question.options)),
+            mc_format,
+        )
+        if local is not None:
+            predicted_option_list = PredictedOptionList(
+                predicted_options=[
+                    PredictedOption(option_name=o, probability=p) for o, p in local.items()
+                ]
+            )
+            logger.info(f"Forecasted URL {question.page_url} with prediction: {predicted_option_list}.")
+            return ReasonedPrediction(prediction_value=predicted_option_list, reasoning=reasoning)
         predicted_option_list: PredictedOptionList = await structure_output(
             text_to_structure=reasoning,
             output_type=PredictedOptionList,
@@ -403,8 +455,15 @@ class FallTemplateBot2026(ForecastBot):
         question: NumericQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
-        logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        reasoning, local = await self._reason_and_parse(
+            question, prompt, ap.parse_numeric_percentiles, NUMERIC_ANSWER_FORMAT
+        )
+        if local is not None:
+            prediction = NumericDistribution.from_question(
+                [Percentile(percentile=p, value=v) for p, v in local], question
+            )
+            logger.info(f"Forecasted URL {question.page_url} with prediction: {prediction.declared_percentiles}.")
+            return ReasonedPrediction(prediction_value=prediction, reasoning=reasoning)
         parsing_instructions = clean_indents(
             f"""
             The text given to you is trying to give a forecast distribution for a numeric question.
@@ -499,8 +558,15 @@ class FallTemplateBot2026(ForecastBot):
         question: DateQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
-        logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        reasoning, local = await self._reason_and_parse(
+            question, prompt, ap.parse_date_percentiles, DATE_ANSWER_FORMAT
+        )
+        if local is not None:
+            prediction = NumericDistribution.from_question(
+                [Percentile(percentile=p, value=d.timestamp()) for p, d in local], question
+            )
+            logger.info(f"Forecasted URL {question.page_url} with prediction: {prediction.declared_percentiles}.")
+            return ReasonedPrediction(prediction_value=prediction, reasoning=reasoning)
         parsing_instructions = clean_indents(
             f"""
             The text given to you is trying to give a forecast distribution for a date question.

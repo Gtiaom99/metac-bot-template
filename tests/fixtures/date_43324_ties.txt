@@ -1,0 +1,13 @@
+ https://www.metaculus.com/questions/43324: (a) About 5 months (from Dec 2026 to mid-May 2027).  
+(b) If nothing changed, the current extension expires on 2027-01-29, so the outcome would be 2027-01-29.  
+(c) If the current trend of repeated extensions continues, the condition would not be met by the cutoff; the outcome would be after 2027-05-28 (i.e., >2027-05-28).  
+(d) Expert/market expectation (Metaculus) is 2027-05-22; I expect a central date around mid-May 2027 with a range from Jan to May 2027.  
+(e) Low outcome: a rapid peace deal lifts martial law in at least 3/4 of non-occupied oblasts by early 2027 (e.g., 2027-01-29).  
+(f) High outcome: the war drags on and martial law is extended beyond the cutoff, so the question resolves as >2027-05-28.
+
+Percentile 10: 2027-01-29 (oldest date)
+Percentile 20: 2027-04-01
+Percentile 40: 2027-05-01
+Percentile 60: 2027-05-22
+Percentile 80: 2027-05-28
+Percentile 90: 2027-05-28 (newest date)

@@ -1,0 +1,11 @@
+ https://www.metaculus.com/questions/43325: (a) The time left until the outcome to the question is known: The two-year period (2025–2026) has already ended (current date is 2026‑12‑16), so the outcome is fully determined.
+
+(b) The status quo outcome if nothing changed: No, the sitting president’s net worth did not reach ≥4× its pre‑presidency value during 2025‑2026.
+
+(c) A brief description of a scenario that results in a No outcome: Throughout 2025‑2026, Trump’s net worth (as estimated by Forbes) peaked at $7.3 billion in September 2025 and then declined to about $7 billion in September 2026 and roughly $6.3 billion by December 2026. These values are well below the threshold of $10.4 billion (4 × $2.6 billion, the baseline from the year before his second term in 2024).
+
+(d) A brief description of a scenario that results in a Yes outcome: If Trump’s net worth had surged past $10.4 billion at any point during 2025‑2026—for example, through a dramatic rise in Truth Social/DJT stock, a massive crypto windfall, or other asset appreciation—then the question would resolve Yes. Such a surge did not occur.
+
+**Rationale:** The sitting president (Donald Trump) entered his second term with a Forbes‑estimated net worth of $2.6 billion (January 2024). The Forbes 400 and real‑time tracker reported his net worth rising to a peak of $7.3 billion in September 2025, then falling to $7 billion (September 2026) and ~$6.3 billion (December 2026). The $10.4 billion threshold (4× the baseline) was never approached; the highest recorded value was roughly 70% of the required level. No credible record exists of a U.S. president’s personal wealth quadrupling during their presidency, and the available data show Trump’s wealth, while substantially higher than before his first term, remained far below the 4× mark. Given the slow‑moving nature of wealth changes and the actual trajectory, the status quo (No) is the certain outcome.
+
+**Probability: 0%**

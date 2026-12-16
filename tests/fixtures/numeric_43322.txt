@@ -1,0 +1,18 @@
+ https://www.metaculus.com/questions/43322: (a) Time left: From 2026-12-16 to the end of FY 2028 (2028-09-30) is roughly 21 months, about 1.75 years.
+
+(b) Outcome if nothing changed: The average rate would hold near its current level. Total interest-bearing debt was 3.324% at end-FY2024, and the marketable average was about 3.57% as of October 2026. With no further repricing, it would stay roughly flat around 3.3–3.6%, broadly consistent with CBO's older projection of ~3.3% for 2027–2030.
+
+(c) Outcome if the current trend continued: Market rates (10-year Treasury roughly 4.4–4.7% in late-2026 surveys) are well above the effective rate on the outstanding stock (~3.5%). Because only ~15–20% of debt matures/refinances each year and models assume roughly one-sixth of the effective–market gap closes annually, the effective rate would grind upward by about 0.3–0.5 pp over the next ~2 years, landing near 3.8–4.1%.
+
+(d) Expectations of experts and markets: CBO (2024) projects ~3.3% for 2027–2030. More recent Yale Budget Lab/SPF readings for 2028 put the effective rate on debt at ~3.41% (March 2026 SPF) to ~3.68% (November 2026 SPF), with 10-year yields around 3.95–4.66%. The Budget Lab's own model has the effective rate rising gradually from ~3.35% (FY2026) toward ~4% over the decade. Expert consensus is therefore roughly 3.4–3.8%.
+
+(e) Low scenario: A recession or disinflationary shock forces the Fed to cut rates sharply; 10-year yields fall toward 3% or below, new issuance is cheap, and the effective rate stalls or edges down to roughly 3.0–3.3% by end-FY2028.
+
+(f) High scenario: Inflation reaccelerates or persistently large deficits keep Treasury issuance elevated while 10-year yields sustain 5–6%; the effective rate catches up faster as more debt rolls over, pushing the average to roughly 4.6–5.5% (or higher in a fiscal-stress/confidence scenario).
+
+Percentile 10: 3.0
+Percentile 20: 3.3
+Percentile 40: 3.6
+Percentile 60: 3.9
+Percentile 80: 4.4
+Percentile 90: 5.0

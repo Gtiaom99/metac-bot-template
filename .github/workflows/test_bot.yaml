@@ -29,6 +29,8 @@ jobs:
           version: "0.13.1"
       - name: Install dependencies
         run: uv sync --locked
+      - name: Unit tests (answer parsing, no network)
+        run: uv run python -m unittest discover -s tests -v
       - name: Run bot
         run: |
           uv run python main.py --mode test_questions

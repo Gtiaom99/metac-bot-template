@@ -1,0 +1,18 @@
+ https://www.metaculus.com/questions/43321: (a) The time left until the outcome is known: approximately 16 days (from 2026-12-16 to 2027-01-01).
+
+(b) The outcome if nothing changed: 0.
+
+(c) The outcome if the current trend continued: 5 (with most mass in the 4–6 range).
+
+(d) Expectations of experts and markets: Prediction markets and Metaculus-style forecasts cluster around 4–6; the most likely single value is 4 or 5, with notable mass at 3 and 5; a rough 90% interval is 1–8.
+
+(e) An unexpected scenario that results in a low outcome: All pending resignation calls (e.g., Hegseth, Bondi, Patel) fizzle out, and no listed official announces departure, leaving only 0–2 exits.
+
+(f) An unexpected scenario that results in a high outcome: A single triggering event (e.g., a major scandal or government shutdown) causes several top officials to announce resignations simultaneously, pushing the count to 8 or more.
+
+Percentile 10: 0 (lowest number value)
+Percentile 20: 2
+Percentile 40: 3
+Percentile 60: 5
+Percentile 80: 7
+Percentile 90: 9 (highest number value)

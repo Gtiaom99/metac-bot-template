@@ -1,0 +1,11 @@
+ https://www.metaculus.com/questions/43325: (a) **Time left**: The question covers calendar years 2027-2028. Today is December 16, 2026. There are approximately 12–24 months until the resolution window closes (end of 2028).
+
+(b) **Status quo outcome**: **No**. As of December 2026, Forbes estimates Trump’s net worth at ~$6.1–6.3 billion. The baseline is the earliest archived 2024 estimate (Jan 12, 2024: $2.6 billion). The 4× threshold is $10.4 billion. The current value is ~40% below that threshold, and the trend in 2026 has been sharply downward (–$1.2B from the Sept 2025 peak of $7.3B), driven by a ~92% collapse in DJT stock and ~88% drop in crypto holdings.
+
+(c) **No scenario**: Trump’s core assets (DJT, crypto tokens, World Liberty Financial) continue to languish or decline further; real estate and licensing provide only modest, stable returns; no new asset class generates explosive paper gains. Net worth fluctuates in the $5–7B range through 2028, never approaching $10.4B.
+
+(d) **Yes scenario**: A speculative mania returns—e.g., DJT becomes a meme-stock vehicle again, a new Trump-branded crypto token launches and captures massive retail inflows, or a sovereign wealth fund / strategic buyer takes a large stake in Trump Media at a premium. Net worth spikes above $10.4B even briefly during 2027-2028 (Forbes real-time tracker captures the peak).
+
+**Rationale**: The status quo is a declining trajectory in highly volatile, sentiment-driven assets with deteriorating fundamentals (DJT revenues falling, crypto tokens illiquid). Historical precedent shows no president has quadrupled wealth in office. The 70% gain required from today’s level in 1–2 years would need a near-repeat of the 2024–2025 run-up, but the low-hanging fruit (SPAC merger, initial coin offerings) has already been harvested. While Trump has uniquely monetized the presidency via novel financial products, the magnitude ($4.3B incremental) and short window make this a low-probability tail event. Forecasters should anchor on the current downtrend and only adjust modestly for optionality.
+
+**Probability: 12%**
