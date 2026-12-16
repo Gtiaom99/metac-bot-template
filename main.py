@@ -167,13 +167,27 @@ class FallTemplateBot2026(ForecastBot):
                 )
                 research = await searcher.invoke(prompt)
             elif researcher == "keenable":
-                research = await KeenableSearcher().invoke(question.question_text)
+                research = await KeenableSearcher().invoke_many(
+                    self._keenable_queries(question)
+                )
             elif not researcher or researcher == "None" or researcher == "no_research":
                 research = ""
             else:
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    @staticmethod
+    def _keenable_queries(question: MetaculusQuestion) -> list[str]:
+        """Two searches: the question itself, then recent news on its topic."""
+        text = " ".join((question.question_text or "").split())
+        month = datetime.now(timezone.utc).strftime("%B %Y")
+        topic = text.rstrip("?")
+        for prefix in ("Will ", "What will ", "How many ", "How much ", "When will ", "Which ", "Who will "):
+            if topic.startswith(prefix):
+                topic = topic[len(prefix):]
+                break
+        return [text, f"{topic[:200]} latest news {month}"]
 
     @staticmethod
     def _get_research_prompt(

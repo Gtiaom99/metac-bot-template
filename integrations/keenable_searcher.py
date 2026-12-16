@@ -25,6 +25,60 @@ class KeenableSearcher:
     async def invoke(self, query: str) -> str:
         return await asyncio.to_thread(self.get_formatted_results, query)
 
+    async def invoke_many(
+        self,
+        queries: list[str],
+        per_query: int = 6,
+        max_snippet_chars: int = 900,
+        skip_domains: tuple[str, ...] = ("metaculus.com",),
+    ) -> str:
+        return await asyncio.to_thread(
+            self.get_merged_results, queries, per_query, max_snippet_chars, skip_domains
+        )
+
+    def get_merged_results(
+        self,
+        queries: list[str],
+        per_query: int = 6,
+        max_snippet_chars: int = 900,
+        skip_domains: tuple[str, ...] = ("metaculus.com",),
+    ) -> str:
+        """Run several searches, drop duplicates and skipped domains, trim snippets.
+
+        A failed search is skipped so one bad query never loses all research.
+        """
+        seen: set[str] = set()
+        lines: list[str] = []
+        for query in queries:
+            if not query or not query.strip():
+                continue
+            try:
+                results = self._search(query)
+            except Exception as exc:  # network/HTTP errors: keep the other queries
+                lines.append(f"(search failed for: {query[:80]!r}: {type(exc).__name__})")
+                continue
+            kept = 0
+            for item in results:
+                url = (item.get("url") or "").strip()
+                key = url.split("#")[0].rstrip("/").lower()
+                host = key.split("://", 1)[-1].split("/", 1)[0]
+                if not url or key in seen:
+                    continue
+                if any(host == d or host.endswith("." + d) for d in skip_domains):
+                    continue
+                seen.add(key)
+                title = item.get("title") or url
+                snippet = (item.get("description") or item.get("snippet") or "").strip()
+                if len(snippet) > max_snippet_chars:
+                    snippet = snippet[:max_snippet_chars].rstrip() + " ..."
+                lines.append(f"{len(seen)}. {title}\n   {url}\n   {snippet}".rstrip())
+                kept += 1
+                if kept >= per_query:
+                    break
+        if not seen:
+            return "No Keenable search results found."
+        return "\n\n".join(lines)
+
     def get_formatted_results(self, query: str) -> str:
         results = self._search(query)
         if not results:
