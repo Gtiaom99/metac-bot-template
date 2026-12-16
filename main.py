@@ -710,25 +710,31 @@ if __name__ == "__main__":
     # Configure the bot. The `llms=` block below is commented out to use
     # whichever default models forecasting-tools picks based on your env vars;
     # uncomment and edit to pin specific models.
+    # Free setup (no paid credits yet): every model call goes through
+    # OpenRouter's Free Models Router, which picks an available free model
+    # (cost $0, limit 50 requests/day on an unfunded account). Research uses
+    # Keenable web search, which needs no key. One prediction per question
+    # keeps a question at ~3 requests.
+    FREE_LLM = "openrouter/openrouter/free"
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=1,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
-        # llms={
-        #     "default": GeneralLlm(
-        #         model="openrouter/openai/gpt-4o",
-        #         temperature=0.3,
-        #         timeout=40,
-        #         allowed_tries=2,
-        #     ),
-        #     "summarizer": "openai/gpt-4o-mini",
-        #     "researcher": "asknews/news-summaries",
-        #     "parser": "openai/gpt-4o-mini",
-        # },
+        llms={
+            "default": GeneralLlm(
+                model=FREE_LLM,
+                temperature=0.3,
+                timeout=180,
+                allowed_tries=3,
+            ),
+            "summarizer": GeneralLlm(model=FREE_LLM, temperature=0, timeout=180, allowed_tries=3),
+            "researcher": "keenable",
+            "parser": GeneralLlm(model=FREE_LLM, temperature=0, timeout=180, allowed_tries=3),
+        },
     )
 
     # Per-mode tournament URL shown in the summary banner footer. These

@@ -2,6 +2,9 @@ name: Test Bot
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.ci/run-test']
 
 # Add concurrency group to prevent parallel runs
 concurrency:
