@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from typing import Literal
 
 import dotenv
+from pydantic import ValidationError
 
 # Runtime helpers (env validation, banners, dependency-warning suppression).
 from bot_helpers import (
@@ -238,6 +239,34 @@ class FallTemplateBot2026(ForecastBot):
         if parsed is not None:
             logger.info(f"Local parser read the follow-up answer for {question.page_url}")
         return reasoning, parsed
+
+    async def _distribution_with_range_check(
+        self, question, prompt: str, reasoning: str, local, to_value, local_parser, answer_format: str
+    ):
+        """Build the distribution; if every percentile falls outside the question's range
+        (free models sometimes misread the units), ask once for corrected percentiles."""
+        try:
+            return reasoning, NumericDistribution.from_question(
+                [Percentile(percentile=p, value=to_value(v)) for p, v in local], question
+            )
+        except ValidationError as err:
+            if "within the range" not in str(err):
+                raise
+            logger.warning(f"Percentiles outside the question range for {question.page_url}; asking for a correction")
+        unit = getattr(question, "unit_of_measure", "") or ""
+        fix = ap.range_fix_prompt(
+            prompt, reasoning, answer_format,
+            f"{question.lower_bound} {unit}".strip(), f"{question.upper_bound} {unit}".strip(),
+        )
+        answer = await self.get_llm("default", "llm").invoke(fix)
+        logger.info(f"Range-correction answer for URL {question.page_url}: {answer}")
+        reasoning = f"{reasoning}\n\nCorrected final answer:\n{answer}"
+        fixed = local_parser(answer)
+        if fixed is None:
+            raise ValueError(f"No corrected percentiles for {question.page_url}")
+        return reasoning, NumericDistribution.from_question(
+            [Percentile(percentile=p, value=to_value(v)) for p, v in fixed], question
+        )
 
     ##################################### BINARY QUESTIONS #####################################
 
@@ -476,8 +505,9 @@ class FallTemplateBot2026(ForecastBot):
             question, prompt, ap.parse_numeric_percentiles, NUMERIC_ANSWER_FORMAT
         )
         if local is not None:
-            prediction = NumericDistribution.from_question(
-                [Percentile(percentile=p, value=v) for p, v in local], question
+            reasoning, prediction = await self._distribution_with_range_check(
+                question, prompt, reasoning, local, lambda v: v,
+                ap.parse_numeric_percentiles, NUMERIC_ANSWER_FORMAT,
             )
             logger.info(f"Forecasted URL {question.page_url} with prediction: {prediction.declared_percentiles}.")
             return ReasonedPrediction(prediction_value=prediction, reasoning=reasoning)
@@ -580,8 +610,9 @@ class FallTemplateBot2026(ForecastBot):
             question, prompt, ap.parse_date_percentiles, DATE_ANSWER_FORMAT
         )
         if local is not None:
-            prediction = NumericDistribution.from_question(
-                [Percentile(percentile=p, value=d.timestamp()) for p, d in local], question
+            reasoning, prediction = await self._distribution_with_range_check(
+                question, prompt, reasoning, local, lambda d: d.timestamp(),
+                ap.parse_date_percentiles, DATE_ANSWER_FORMAT,
             )
             logger.info(f"Forecasted URL {question.page_url} with prediction: {prediction.declared_percentiles}.")
             return ReasonedPrediction(prediction_value=prediction, reasoning=reasoning)

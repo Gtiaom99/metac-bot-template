@@ -89,6 +89,31 @@ class BotFlow(unittest.TestCase):
         self.assertIn("Final answer:", r.reasoning)
         self.assertEqual(len(r.prediction_value.cdf), 201)  # library builds a full valid CDF
 
+    def test_numeric_out_of_range_asks_once_for_correction(self):
+        # Real output from run 49937261877: a per-day average read as a total count.
+        fixed = "\n".join(f"Percentile {p}: {v}" for p, v in zip([10, 20, 40, 60, 80, 90], [0.2, 0.25, 0.3, 0.35, 0.45, 0.55]))
+        bot, llm = make_bot([(FIX / "numeric_45517_out_of_range.txt").read_text(), fixed])
+        q = NumericQuestion(
+            question_text="What will the average new forecasters per day be?",
+            upper_bound=0.805,
+            lower_bound=0.095,
+            open_upper_bound=True,
+            open_lower_bound=True,
+        )
+        r = run(bot._run_forecast_on_numeric(q, ""))
+        self.assertEqual(len(llm.prompts), 2)
+        self.assertIn("outside the range", llm.prompts[1])
+        self.assertIn("0.095", llm.prompts[1])
+        self.assertEqual([p.value for p in r.prediction_value.declared_percentiles], [0.2, 0.25, 0.3, 0.35, 0.45, 0.55])
+        self.assertIn("Corrected final answer:", r.reasoning)
+
+    def test_numeric_out_of_range_twice_still_fails(self):
+        bot, llm = make_bot([(FIX / "numeric_45517_out_of_range.txt").read_text(), (FIX / "numeric_45517_out_of_range.txt").read_text()])
+        q = NumericQuestion(question_text="x", upper_bound=0.805, lower_bound=0.095, open_upper_bound=True, open_lower_bound=True)
+        with self.assertRaises(Exception):
+            run(bot._run_forecast_on_numeric(q, ""))
+        self.assertEqual(len(llm.prompts), 2)
+
     def test_numeric_real_big_values(self):
         bot, llm = make_bot([(FIX / "numeric_46224_big.txt").read_text()])
         q = NumericQuestion(

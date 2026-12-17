@@ -165,3 +165,16 @@ def follow_up_prompt(original_prompt: str, reasoning: str, answer_format: str) -
         f"{original_prompt}\n\n--- Your analysis so far (may be cut off) ---\n{tail}\n---\n\n"
         f"{FINAL_ANSWER_REMINDER}{answer_format}"
     )
+
+
+def range_fix_prompt(original_prompt: str, reasoning: str, answer_format: str, lower: str, upper: str) -> str:
+    """Ask again when every percentile fell outside the question's range (usually a units mix-up)."""
+    tail = (reasoning or "")[-4000:]
+    return (
+        f"{original_prompt}\n\n--- Your previous answer ---\n{tail}\n---\n\n"
+        f"Your percentiles are all outside the range this question allows: from {lower} to {upper}. "
+        "You probably misread what is being measured or its units. Re-read the question title and "
+        "resolution criteria, then give corrected percentiles inside that range unless you are very sure "
+        "the outcome lies outside it. Reply with ONLY the final answer in this exact format:\n"
+        f"{answer_format}"
+    )

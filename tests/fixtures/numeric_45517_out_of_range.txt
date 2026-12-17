@@ -1,0 +1,13 @@
+(a) Time left until the outcome is known: the question closes on 2026‑09‑28, while today is 2026‑12‑17, leaving roughly 75 days.  
+(b) Outcome if nothing changed: with a 3‑day open window and the anchor 156 forecasters, the average new forecasters per day would be 156 ÷ 3 = 52.00.  
+(c) Outcome if the current trend continued: if the window lengthens to 5 days and forecasters rise to ~170, the average falls to ≈34 forecasters/day, lower than the baseline.  
+(d) Expectations of experts and markets: most analysts expect a short‑lived question (≈3‑5 days) and a final count near the summer anchor (≈150‑160), implying a per‑day average of roughly 30‑55.  
+(e) Unexpected low scenario: if the question stays open ~30 days and only ~100 forecasters are listed, the average drops to ≈3.33 forecasters/day.  
+(f) Unexpected high scenario: if the question is open only 2 days and the UI shows ~200 forecasters, the average spikes to ≈100 forecasters/day.  
+
+Percentile 10: 44.0  
+Percentile 20: 48.0  
+Percentile 40: 52.0  
+Percentile 60: 56.0  
+Percentile 80: 60.0  
+Percentile 90: 64.0
