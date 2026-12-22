@@ -34,6 +34,10 @@ jobs:
           version: "0.13.1"
       - name: Install dependencies
         run: uv sync --locked --group integrations
+      - name: Question windows (read-only)
+        run: uv run python tools/question_windows.py
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       - name: Review forecasts
         run: |
           uv run bot-review review \
@@ -43,7 +47,7 @@ jobs:
         env:
           METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       - name: Show the summary in the run page
-        run: cat review.md >> $GITHUB_STEP_SUMMARY
+        run: cat review.md | tee -a $GITHUB_STEP_SUMMARY
       - name: Keep the review
         uses: actions/upload-artifact@v4
         with:
