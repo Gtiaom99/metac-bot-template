@@ -3,7 +3,9 @@ name: Forecast on new AI tournament questions
 on:
   workflow_dispatch:
   schedule:
-    - cron: "20 1 * * *" # once a day, after the free-model quota resets at 00:00 UTC (50 requests/day). Skips already-forecasted questions.
+    # Every question is open for only 3 hours (measured 2026-12-22), so look often. Already-forecasted
+    # questions are skipped, and a run with nothing new makes no model calls.
+    - cron: "7,27,47 * * * *"
 
 # Add concurrency group to prevent parallel runs
 concurrency:

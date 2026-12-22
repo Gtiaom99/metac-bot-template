@@ -882,7 +882,9 @@ if __name__ == "__main__":
         # (Jan/May/Sep). MetaculusClient.ACX_2025_TOURNAMENT = 32564 and
         # MetaculusClient.AI_2027_TOURNAMENT_ID = "ai-2027" are also valid
         # targets here.
-        template_bot.skip_previously_forecasted_questions = False
+        # Only new Cup questions: re-forecasting all of them (16-18 per run) used
+        # most of the free 50 requests/day that the AI tournament needs.
+        template_bot.skip_previously_forecasted_questions = True
         forecast_reports = asyncio.run(
             template_bot.forecast_on_tournament(
                 client.CURRENT_METACULUS_CUP_ID, return_exceptions=True
