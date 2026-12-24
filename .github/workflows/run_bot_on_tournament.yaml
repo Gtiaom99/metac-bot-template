@@ -7,15 +7,13 @@ on:
     # questions are skipped, and a run with nothing new makes no model calls.
     - cron: "7,27,47 * * * *"
 
-# Add concurrency group to prevent parallel runs
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
-
-
-# Daily job to run the simple forecast bot
+# Concurrency is set per job: the next_check job waits for an hour and must not block a scheduled check.
 jobs:
   forecast_job:
+    # One forecast at a time, so a question is never forecast twice in parallel.
+    concurrency:
+      group: ${{ github.workflow }}-forecast
+      cancel-in-progress: false
     runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
     steps: # sets up the steps that will be run in order
       # setup repository with all necessary dependencies - keep as is
@@ -45,3 +43,34 @@ jobs:
           ASKNEWS_CLIENT_ID: ${{ secrets.ASKNEWS_CLIENT_ID }}
           ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
           KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
+
+  # GitHub starts few of the scheduled runs (1 of ~19 slots measured 23-24 Dec 2026), and a question is open
+  # for only 3 h. So a check started by hand (or by this job) starts the next one an hour later.
+  # The hour is the wait timer of the "recheck-timer" environment (Settings > Environments): no machine
+  # is held while waiting. REQUIRED: without that timer the checks would follow each other with no pause,
+  # so the job first verifies that the timer is there.
+  next_check:
+    needs: forecast_job
+    # Also after a failed check, but not after a cancelled one. To stop the chain, cancel the waiting run.
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: recheck-timer
+    permissions:
+      actions: write
+    # Only one chain: a newer one replaces the one that is waiting.
+    concurrency:
+      group: ${{ github.workflow }}-next-check
+      cancel-in-progress: true
+    steps:
+      - name: Start the next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          # The Fall 2026 season closes on 6 January 2027.
+          if [ "$(date -u +%Y%m%d)" -gt 20270106 ]; then echo "Season over, chain ends."; exit 0; fi
+          wait=$(gh api "repos/$REPO/environments/recheck-timer" --jq '[.protection_rules[]? | select(.type == "wait_timer") | .wait_timer] | max // 0')
+          if [ "$wait" -lt 30 ]; then echo "::error::recheck-timer has no wait timer of 30+ minutes, chain ends."; exit 1; fi
+          gh workflow run run_bot_on_tournament.yaml --repo "$REPO" --ref "$REF"
