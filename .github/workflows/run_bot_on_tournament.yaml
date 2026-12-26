@@ -2,12 +2,10 @@ name: Forecast on new AI tournament questions
 
 on:
   workflow_dispatch:
-  schedule:
-    # Every question is open for only 3 hours (measured 2026-12-22), so look often. Already-forecasted
-    # questions are skipped, and a run with nothing new makes no model calls.
-    - cron: "7,27,47 * * * *"
+  # No schedule on purpose: GitHub disabled this fork's workflows on 26 Dec 2026 to save compute. Each check
+  # starts the next one 2 hours later (next_check below). Every question is open for only 3 hours.
 
-# Concurrency is set per job: the next_check job waits for an hour and must not block a scheduled check.
+# Concurrency is set per job: the next_check job waits for 2 hours and must not block a check started by hand.
 jobs:
   forecast_job:
     # One forecast at a time, so a question is never forecast twice in parallel.
@@ -44,9 +42,8 @@ jobs:
           ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
           KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
 
-  # GitHub starts few of the scheduled runs (1 of ~19 slots measured 23-24 Dec 2026), and a question is open
-  # for only 3 h. So a check started by hand (or by this job) starts the next one an hour later.
-  # The hour is the wait timer of the "recheck-timer" environment (Settings > Environments): no machine
+  # A question is open for only 3 h, so a check started by hand (or by this job) starts the next one 2 hours later.
+  # The 2 hours are the wait timer of the "recheck-timer" environment (Settings > Environments): no machine
   # is held while waiting. REQUIRED: without that timer the checks would follow each other with no pause,
   # so the job first verifies that the timer is there.
   next_check:
